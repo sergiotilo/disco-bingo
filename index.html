@@ -83,6 +83,27 @@ input{-webkit-user-select:text;user-select:text}
 @media (prefers-reduced-motion:reduce){.song{animation:none}}
 .prow.off{opacity:.55}
 #game.hassong #crule,#game.hassong #cnote{display:none}
+.splogo{display:block;height:24px;width:auto;min-width:70px;flex:none;object-fit:contain}
+.song .shead .splogo{width:auto;height:24px;min-width:70px;border-radius:0;background:none;object-fit:contain}
+.spfb{font-size:13px;font-weight:800;letter-spacing:.02em;color:#fff;flex:none}
+.song{display:block}
+.song .shead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.song .sbody{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center}
+.song .sart{display:block;width:88px;height:88px}
+.song .sart img,.song .noimg{width:88px;height:88px;border-radius:4px;object-fit:contain;background:#191414;display:block}
+@media (min-width:1024px){.song .sart img,.song .noimg{border-radius:8px}}
+.song .stl{color:inherit;text-decoration:none}
+.song .syl{font-size:12px;color:var(--mute);line-height:1.25}
+.song .lsp{margin-top:10px;font-weight:800;letter-spacing:.04em}
+.spbar .spl{display:flex;align-items:center;min-width:0}
+.spbar .spl .splogo,.spbar .spl .spfb,.spbar .spl .nt{margin-right:12px}
+.spbar .spb{display:flex;gap:6px;flex:none}
+.sphead{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sphead .splogo,.sphead .spfb{margin-top:14px}
+.hint a,.sw small a,.legal a,.qa a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.legal h3{font:400 22px/1.2 'Tilt Neon',Outfit,sans-serif;margin:22px 0 8px}
+.legal p,.legal li{color:#ece2f4;font-size:15px;line-height:1.5;margin:6px 0}
+.legal ul,.legal ol{padding-left:20px;margin:6px 0}
 .hint{color:var(--mute);font-size:14px}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);z-index:36;width:max-content;max-width:min(92vw,420px);padding:12px 18px;border-radius:16px;background:#1d1228;border:1px solid rgba(255,255,255,.28);box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:15px;font-weight:600;text-align:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .3s,visibility 0s linear .3s}
 .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s,transform .3s}
@@ -149,7 +170,7 @@ h1{font:400 clamp(48px,13vw,80px)/1 'Tilt Neon',Outfit,sans-serif;color:#fff;tex
       <button type="button" class="ghost" data-go="opzioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>Opzioni</button>
     </div>
   </div>
-  <p class="fineprint rise d3">Con Spotify collegato i brani partono da soli. Strumento indipendente, non affiliato ai produttori del gioco.</p>
+  <p class="fineprint rise d3">Con Spotify collegato, all’avvio del timer parte un brano a caso e allo stop tutti vedono titolo, artista e anno.</p>
 </section>
 
 <style>
@@ -384,7 +405,7 @@ body.hurry .sbar i{background:var(--red)}
       <ol class="steps">
         <li style="--c:var(--c0)">L’host tocca <b>Crea partita</b>, sceglie il tabellone (Principiante o Esperto) e mostra il codice o il QR dalla scheda Giocatori.</li>
         <li style="--c:var(--c1)">Gli altri toccano <b>Unisciti a una partita</b> sul loro telefono, scrivono il codice e il loro nome: ognuno riceve una tessera diversa di 25 caselle colorate (5×5).</li>
-        <li style="--c:var(--c2)">L’host fa girare la palla: la categoria compare su tutti i telefoni. All’avvio del timer parte da Spotify un brano a caso della playlist scelta (senza Spotify, il DJ scansiona una carta del gioco).</li>
+        <li style="--c:var(--c2)">L’host fa girare la palla: la categoria compare su tutti i telefoni. Quando avvia il timer, Disco Bingo apre nell’app Spotify un brano a caso della playlist scelta; Disco Bingo resta aperto in sottofondo. Senza Spotify, il DJ scansiona una carta del gioco.</li>
         <li style="--c:var(--c3)">Ognuno tocca una casella del colore uscito e scrive la risposta prima che il tempo finisca.</li>
         <li style="--c:var(--c4)">Allo stop compaiono su tutti i telefoni titolo, artista e anno del brano: chi ha indovinato conferma e la casella prende la crocetta. Vince chi completa per primo una linea orizzontale, verticale o diagonale.</li>
       </ol>
@@ -393,14 +414,15 @@ body.hurry .sbar i{background:var(--red)}
       <h3>Domande frequenti</h3>
       <details class="qa"><summary>Come si gioca in più persone?</summary><p>Uno fa da host con <b>Crea partita</b>: il suo dispositivo fa girare la palla e gestisce il timer. Gli altri entrano con <b>Unisciti a una partita</b> e il codice di 4 lettere, oppure inquadrando il QR nella scheda Giocatori. Anche l’host ha la sua tessera, nella scheda Tessera.</p></details>
       <details class="qa"><summary>Serve un account per giocare?</summary><p>No. Gli amici aprono il link o inquadrano il QR, scrivono il codice e il loro nome. Solo l’host, se vuole la musica automatica, collega il suo account Spotify Premium.</p></details>
-      <details class="qa"><summary>Come faccio partire i brani da Spotify?</summary><p>L’host apre <b>Opzioni › Musica da Spotify</b>, tocca <b>Collega Spotify</b>, sceglie una sua playlist e il dispositivo su cui suonare. A ogni avvio del timer parte un brano a caso; allo stop compaiono titolo, artista e anno su tutti i telefoni. Serve Spotify Premium.</p></details>
+      <details class="qa"><summary>Come faccio partire i brani da Spotify?</summary><p>L’host apre <b>Opzioni</b>, accetta condizioni e privacy, tocca <b>Collega Spotify</b> e sceglie una sua playlist. A ogni avvio del timer Disco Bingo apre il brano nell’app Spotify: se non parte da solo, tocca Play, poi torna su Disco Bingo, che è rimasto aperto. Allo stop tutti vedono titolo, artista e anno.</p></details>
       <details class="qa"><summary>Perché non posso scegliere direttamente la playlist HITSTER?</summary><p>Da febbraio 2026 Spotify permette alle app di leggere solo le playlist di cui sei proprietario o collaboratore. Salvane una copia: dal computer apri la playlist, seleziona tutti i brani (Ctrl+A o Cmd+A), tasto destro › <b>Aggiungi alla playlist › Nuova playlist</b>. Poi sceglila in Opzioni.</p></details>
-      <details class="qa"><summary>L’anno del brano è sbagliato</summary><p>È l’anno di uscita dell’album su Spotify: per remaster e raccolte può essere più recente dell’originale. Allo stop l’host può toccare <b>Correggi anno</b>, e la correzione arriva a tutti.</p></details>
-      <details class="qa"><summary>La musica non parte</summary><p>Apri Spotify sul dispositivo scelto e fai partire e fermare un brano qualsiasi, poi in Opzioni tocca <b>Aggiorna dispositivi</b> e <b>Prova un brano</b>. Spotify deve restare aperto, anche in sottofondo.</p></details>
+      <details class="qa"><summary>L’anno del brano mi sembra sbagliato</summary><p>È l’anno di uscita dell’album indicato da Spotify: con remaster e raccolte può essere più recente dell’originale. In quel caso decidete insieme al tavolo.</p></details>
+      <details class="qa"><summary>Spotify non si apre all’avvio del timer</summary><p>Il telefono lascia aprire un’altra app solo dopo un tocco: con il timer automatico acceso, usa il pulsante <b>Apri su Spotify</b> sotto il tabellone. Se si apre il sito di Spotify invece dell’app, installa l’app Spotify sul telefono dell’host.</p></details>
       <details class="qa"><summary>Chi vedo nella scheda Giocatori?</summary><p>Tutti quelli entrati con il codice, ognuno con la sua tessera aggiornata in tempo reale. Chi chiude l’app resta in elenco con la scritta <b>offline</b>.</p></details>
       <details class="qa"><summary>Come funziona la tessera?</summary><p>Ha 25 caselle colorate, 5 per lato: 5 caselle per ogni categoria, disposte a caso, con al massimo 3 dello stesso colore in una linea. Quando esce una categoria tocchi una casella di quel colore e scrivi la risposta. Se è giusta la confermi e la casella prende la crocetta; se è sbagliata la casella torna libera.</p></details>
       <details class="qa"><summary>Come tolgo una crocetta?</summary><p>Con ± 4 anni e ± 2 anni, chi azzecca l’anno esatto può far togliere una crocetta a un avversario. L’avversario tocca due volte una sua casella con la crocetta per toglierla.</p></details>
-      <details class="qa"><summary>Serve il gioco originale?</summary><p>Con Spotify collegato no: tessere, tabellone, timer e brani sono tutti nell’app. Senza Spotify servono le carte musicali e l’app del gioco per ascoltare i brani.</p></details>
+      <details class="qa"><summary>Serve il gioco originale?</summary><p>Con Spotify collegato no: tessere, tabellone e timer sono nell’app e i brani arrivano dalla tua playlist. Senza Spotify servono le carte musicali e l’app del gioco per ascoltare i brani.</p></details>
+      <details class="qa"><summary>Privacy e condizioni d’uso</summary><p>Le trovi <a href="#privacy">in questa pagina</a>. Disco Bingo non è un prodotto Spotify e non è approvato da Spotify.</p></details>
       <details class="qa"><summary>Perché usarla al posto della palla?</summary><p>Funziona anche con le pile scariche o senza palla, si vede bene da tutto il tavolo su un tablet, tiene il conto dei turni e ha suoni e vibrazione.</p></details>
       <details class="qa"><summary>Che differenza c’è tra Principiante ed Esperto?</summary><p>Sono i due lati del tabellone. Principiante: Prima del 2000?, ± 4 anni, Decennio, ± 2 anni, Gruppo o solista. Esperto: Anno esatto, ± 3 anni, Decennio, Titolo, Artista. L’host lo cambia dal pulsante in alto nella schermata di gioco, e cambia per tutti.</p></details>
       <details class="qa"><summary>Le categorie escono davvero a caso?</summary><p>Sì: a ogni giro ciascuna categoria ha una possibilità su cinque, indipendentemente dai giri precedenti. Può quindi uscire la stessa più volte di fila.</p></details>
@@ -408,7 +430,7 @@ body.hurry .sbar i{background:var(--red)}
       <details class="qa"><summary>I colori non corrispondono alle mie cartelle</summary><p>In Opzioni, sotto i colori del tabellone, puoi cambiarli uno per uno, separatamente per Principiante ed Esperto.</p></details>
       <details class="qa"><summary>Non sento i suoni</summary><p>Controlla il volume in Opzioni e quello del dispositivo. Su iPhone togli la modalità silenziosa. I suoni partono dopo il primo tocco sullo schermo.</p></details>
       <details class="qa"><summary>Lo schermo si spegne durante la partita</summary><p>Attiva “Schermo sempre acceso” in Opzioni.</p></details>
-      <details class="qa"><summary>Posso usarla sullo stesso telefono della musica?</summary><p>Sì: scegli quel telefono come dispositivo in Opzioni e tieni Spotify aperto in sottofondo. Per il volume è più comodo far suonare una cassa o un altoparlante Spotify Connect.</p></details>
+      <details class="qa"><summary>Posso usarla sullo stesso telefono della musica?</summary><p>Sì, è pensata così: Spotify suona in sottofondo e Disco Bingo resta aperto. Per sentire meglio collega una cassa al telefono.</p></details>
       <details class="qa"><summary>E se due giocatori fanno linea insieme?</summary><p>Si continua a giocare tra chi è in parità: vince il primo che risponde giusto alla domanda successiva.</p></details>
       <details class="qa"><summary>È un’app ufficiale?</summary><p>No. Disco Bingo è uno strumento indipendente e non è affiliato ai produttori del gioco. Le regole qui sono riassunte: fa fede il regolamento nella scatola.</p></details>
     </section>
@@ -458,19 +480,17 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     <label class="sw"><span>Vibrazione<small>Sui telefoni che la supportano</small></span><input type="checkbox" id="vib"></label>
     <label class="sw"><span>Schermo sempre acceso<small>Durante la partita</small></span><input type="checkbox" id="wake"></label>
     <section id="spBox">
-      <h3 class="sec" style="font-size:17px">Musica da Spotify</h3>
+      <div class="sphead"><h3 class="sec" style="font-size:17px">Brani da Spotify</h3><span id="spLogoO"></span></div>
       <p class="hint" id="spStat"></p>
+      <label class="sw" id="spAgreeRow"><span>Accetto condizioni d’uso e privacy<small><a href="#privacy">Leggile prima di collegare Spotify</a></small></span><input type="checkbox" id="spAgree"></label>
       <div class="btns"><button type="button" class="ghost" id="spConn">Collega Spotify</button><button type="button" class="ghost" id="spOut" hidden>Scollega</button></div>
+      <p class="hint" id="spOutHint" hidden>«Scollega» cancella subito da questo dispositivo il collegamento a Spotify e l’elenco dei brani. Puoi revocare l’accesso anche da spotify.com, in Account › Gestisci app.</p>
       <div id="spMore" hidden>
         <label class="field"><span>Playlist</span><select id="spPl"><option value="">Caricamento…</option></select></label>
         <p class="hint" id="spPlInfo" style="margin-top:6px"></p>
         <label class="field"><span>Oppure il link di una tua playlist</span><input id="spLink" placeholder="https://open.spotify.com/playlist/…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
         <div class="btns" style="margin-top:10px"><button type="button" class="ghost" id="spLoad">Carica dal link</button></div>
-        <label class="field"><span>Dove suona la musica</span><select id="spDev"><option value="">Nessun dispositivo</option></select></label>
-        <p class="hint" id="spDevInfo" style="margin-top:6px"></p>
-        <div class="btns" style="margin-top:10px"><button type="button" class="ghost" id="spDevR">Aggiorna dispositivi</button><button type="button" class="ghost" id="spTest">Prova un brano</button></div>
-        <label class="sw"><span>Brano automatico<small>Parte un brano a caso all’avvio del timer</small></span><input type="checkbox" id="spAuto"></label>
-        <label class="sw"><span>Ferma la musica allo stop<small>Altrimenti suona fino al giro successivo</small></span><input type="checkbox" id="spStop"></label>
+        <label class="sw"><span>Brano a caso all’avvio del timer<small>Disco Bingo apre il brano nell’app Spotify e resta aperto</small></span><input type="checkbox" id="spAuto"></label>
       </div>
       <p class="hint" style="margin-top:14px">Redirect URI da registrare nell’app Spotify (deve essere identico):</p>
       <code class="redir" id="spRedir"></code>
@@ -479,7 +499,8 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     <p class="hint">Cambiali per farli combaciare con le caselle delle vostre cartelle.</p>
     <div class="colors" id="colors"></div>
     <div class="btns"><button type="button" class="ghost" id="rcol">Colori predefiniti</button><button type="button" class="ghost" id="rhist">Azzera cronologia</button></div>
-    <div class="about"><b>Disco Bingo 1.1</b><br>Strumento indipendente per giocare al bingo musicale, non affiliato ai produttori del gioco. La musica arriva dal tuo account Spotify, che resta collegato solo su questo dispositivo.</div>
+    <div class="btns"><button type="button" class="ghost" data-go="privacy">Privacy e condizioni d’uso</button></div>
+    <div class="about"><b>Disco Bingo 1.2</b><br>Strumento indipendente per giocare al bingo musicale tra amici, non affiliato ai produttori del gioco. Non è un prodotto Spotify e non è approvato da Spotify; Spotify è un marchio di Spotify AB.</div>
   </div></div>
 </section>
 
@@ -566,6 +587,34 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 .lpick button.on{background:var(--c);color:var(--k);box-shadow:0 0 16px var(--c)}
 #game.local .tabbar{display:none}
 </style>
+<section class="view" id="legal" data-v="privacy">
+  <header class="bar t">
+    <button type="button" class="icon" data-back aria-label="Indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2>Privacy e condizioni</h2><span></span>
+  </header>
+  <div class="scroller"><div class="wrap legal">
+    <h3>Condizioni d’uso</h3>
+    <ol>
+      <li>Disco Bingo è uno strumento gratuito per giocare tra amici, solo per uso personale e non commerciale.</li>
+      <li>È fornito «così com’è», senza garanzie. Nessuna dichiarazione o garanzia è data per conto di Spotify, e sono escluse tutte le garanzie implicite relative alla piattaforma, al servizio e ai contenuti Spotify, comprese quelle di commerciabilità, idoneità a uno scopo specifico e non violazione di diritti.</li>
+      <li>È vietato modificare la piattaforma, il servizio o i contenuti Spotify o crearne opere derivate.</li>
+      <li>È vietato decompilare, fare reverse engineering, disassemblare o ridurre in altro modo a codice sorgente o in forma leggibile la piattaforma, il servizio e i contenuti Spotify, nei limiti massimi consentiti dalla legge.</li>
+      <li>Di Disco Bingo risponde solo chi ha pubblicato questo sito: Spotify e gli altri terzi non hanno alcuna responsabilità.</li>
+      <li>Spotify è terzo beneficiario di queste condizioni e ha diritto di farle valere direttamente.</li>
+      <li>Disco Bingo non è un prodotto Spotify e non è approvato, sponsorizzato o collegato a Spotify. Spotify è un marchio di Spotify AB.</li>
+    </ol>
+    <h3>Informativa privacy</h3>
+    <p><b>Chi tratta i dati.</b> Chi ha pubblicato questo sito. Contatto: <span id="lgContact"></span>.</p>
+    <p><b>Cosa raccogliamo.</b> Da chi gioca: il nome scelto, la tessera, le risposte scritte e il codice della partita, più un identificativo anonimo creato da Firebase Authentication. Dall’host che collega Spotify: il collegamento al suo account, il nome del profilo, l’elenco delle sue playlist e i brani della playlist scelta.</p>
+    <p><b>Perché.</b> Solo per far funzionare la partita: sincronizzare tabellone, tessere e risposte, scegliere il brano a caso e mostrare a tutti titolo, artista, anno e copertina allo stop.</p>
+    <p><b>Dove finiscono.</b> I dati della partita stanno su Google Firebase (Realtime Database in Belgio) e li vedono i partecipanti alla partita. Il collegamento a Spotify e l’elenco dei brani restano solo sul dispositivo dell’host: il collegamento è cifrato, l’elenco si cancella da solo dopo 12 ore. Titolo, artista, anno e copertina del brano del turno passano da Firebase ai telefoni della partita. Il sito è ospitato su GitHub Pages; i caratteri tipografici arrivano da Google Fonts e la libreria del codice QR da jsDelivr: questi servizi ricevono l’indirizzo IP, come in ogni visita a un sito.</p>
+    <p><b>Cosa non facciamo.</b> Niente vendita di dati, pubblicità, profilazione o email.</p>
+    <p><b>Per quanto tempo.</b> I dati della partita restano nel database finché il titolare non li cancella; un codice fermo da più di 12 ore può essere riusato e sovrascritto. Per far cancellare i tuoi dati scrivi al contatto qui sopra.</p>
+    <p><b>Cookie e archiviazione nel browser.</b> Disco Bingo non usa cookie propri né cookie di terze parti per tracciarti. Salva nel browser (localStorage e IndexedDB) impostazioni, tessera, sessione, l’accesso anonimo di Firebase e, per l’host, il collegamento a Spotify. Puoi cancellare tutto dalle impostazioni del browser, alla voce dei dati dei siti.</p>
+    <p><b>Scollegare Spotify.</b> In Opzioni tocca «Scollega»: collegamento ed elenco dei brani spariscono subito da questo dispositivo. Puoi revocare l’accesso anche da spotify.com, in Account › Gestisci app.</p>
+    <p><b>I tuoi diritti.</b> Puoi chiedere accesso, rettifica, cancellazione e opposizione, e presentare reclamo al Garante per la protezione dei dati personali. Scrivi al contatto qui sopra.</p>
+  </div></div>
+</section>
 <section class="view" id="join" data-v="entra">
   <header class="bar t">
     <button type="button" class="icon" data-back aria-label="Indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -577,22 +626,12 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     <label class="field"><span>Il tuo nome</span><input id="jname" maxlength="16" autocomplete="nickname" placeholder="Come ti chiamano al tavolo"></label>
     <p class="err" id="jerr" role="alert"></p>
     <button type="button" class="primary" id="jgo">Entra in partita</button>
-    <p class="hint">Non serve nessun account: con il codice entri nella partita e la tua tessera compare anche sui telefoni degli altri.</p>
+    <p class="hint">Non serve nessun account: con il codice entri nella partita e la tua tessera compare anche sui telefoni degli altri. Entrando accetti le <a href="#privacy">condizioni d’uso e l’informativa privacy</a>.</p>
     <div class="or">oppure</div>
     <button type="button" class="ghost wide" id="jlocal">Gioca senza connessione</button>
     <p class="hint">Senza collegamento all’host: hai la tua tessera e a ogni giro tocchi tu la categoria uscita sul suo tabellone.</p>
   </div></div>
 </section>
-<div class="sheet" id="yearSheet" aria-hidden="true">
-  <div class="scrim" data-close></div>
-  <div class="pane" role="dialog" aria-modal="true" aria-labelledby="yT">
-    <div class="grab"></div>
-    <h2 id="yT">Correggi l’anno</h2>
-    <p class="hint" id="yInfo" style="margin:-6px 0 12px"></p>
-    <input id="yIn" class="tin" type="number" inputmode="numeric" min="1900" max="2100" aria-labelledby="yT">
-    <div class="btns"><button type="button" class="primary" id="yOk">Salva per tutti</button><button type="button" class="ghost" data-close>Annulla</button></div>
-  </div>
-</div>
 <div class="sheet" id="ansSheet" aria-hidden="true">
   <div class="scrim" data-close></div>
   <div class="pane" role="dialog" aria-modal="true" aria-labelledby="aT">
@@ -852,13 +891,12 @@ function land(now){stopWhirr();st='landed';cur=segAt(spin.a1);beam=((beam%TAU)+T
  ballSV+=1.3;play('land',cur);hap('h');
  live.textContent='Categoria: '+SIDES[S.side].cats[cur].n;ui(true);
  pushState();if(role==='player'){if(R.last)setTimeout(()=>applyRemote(R.last),0)}else if(S.auto)autoT=setTimeout(()=>{if(st==='landed')startTimer()},3000)}
-function startTimer(dd,full,lead){if(st!=='landed')return;ac();wake();clearTimeout(autoT);const now=performance.now();st='timing';
+function startTimer(dd,full,lead){if(st!=='landed')return;ac();wake();clearTimeout(autoT);const now=performance.now();st='timing';if(role!=='player')songPick(false);
  full=full||S.secs*1000;dd=dd==null?full:Math.max(0,Math.min(full,dd));
  lead=lead!=null?Math.max(0,Math.min(5000,lead)):(role==='host'&&hostOK?3000:0);
  tm={t0:now+lead-(full-dd),d:full,ls:Math.ceil(dd/1000),endsAt:NOW()+lead+dd,cd:0,go:lead>0?0:1,mus:0};tm.to=setTimeout(()=>{if(st==='timing')timeUp(performance.now())},lead+dd+80);
- if(!lead){play('go');tm.mus=1;musicStart()}W.push({t0:now,d:700,r0:200,r1:300,lw:14,a:.9,c:envCol});ballSV+=.8;ui();pushState()}
+ if(!lead)play('go');W.push({t0:now,d:700,r0:200,r1:300,lw:14,a:.9,c:envCol});ballSV+=.8;ui();pushState();if(role!=='player')songOpen(false)}
 function stepTimer(now){const rem=tm.d-(now-tm.t0);if(rem<=0){timeUp(now);return}
- if(!tm.mus&&role!=='player'&&rem-tm.d<=SPPRE){tm.mus=1;musicStart()}
  if(rem>tm.d){const c=Math.ceil((rem-tm.d)/1000);if(c!==tm.cd){tm.cd=c;countEl.textContent=String(c);$('#stime').textContent=String(c);play('beep',Math.max(0,3-c));ballSV+=.5;hap('l')}return}
  if(!tm.go){tm.go=1;tm.cd=0;tm.ls=Math.ceil(rem/1000);countEl.textContent=tm.ls;$('#stime').textContent=tm.ls;play('go');ballSV+=.8;return}
  const s=Math.ceil(rem/1000);
@@ -866,8 +904,8 @@ function stepTimer(now){const rem=tm.d-(now-tm.t0);if(rem<=0){timeUp(now);return
 function timeUp(now){if(st!=='timing')return;clearTimeout(tm.to);st='up';upAt=now;envCol=RED;envT=1;
  play('up');hap('n');W.push({t0:now,d:1000,r0:200,r1:620,lw:30,a:1,c:RED});
  const f=$('#flash');if(RM){f.style.opacity='.22';setTimeout(()=>{f.style.opacity=''},700)}else{f.classList.remove('on');void f.offsetWidth;f.classList.add('on');board.classList.remove('shake');void board.offsetWidth;board.classList.add('shake')}
- live.textContent='Tempo scaduto';if(role!=='player'&&SPS.stop)musicPause();ui();pushState()}
-function stopTimer(){if(st!=='timing')return;clearTimeout(tm.to);tm=null;st='landed';play('soft');musicPause();ui();pushState()}
+ live.textContent='Tempo scaduto';ui();pushState()}
+function stopTimer(){if(st!=='timing')return;clearTimeout(tm.to);tm=null;st='landed';play('soft');ui();pushState()}
 function main(){if(OVER){showOver(0);return}if(role==='player'){ballSV+=.5;play('soft');toast('Solo l’host fa girare la palla e avvia il timer.');return}if(st==='idle'||st==='up')startSpin();else if(st==='landed')startTimer();else if(st==='timing'){ballSV+=.5;play('soft')}}
 /* ---------- launch screen picture ---------- */
 const heroB=$('#heroB'),hero=$('#hero'),HX=hero.getContext('2d');GR.set(HX,mkG(HX));
@@ -1174,7 +1212,7 @@ async function drawQR(url){const box=$('#qr'),qb=$('#qrbox');if(!url){box.innerH
   box.innerHTML=`<svg viewBox="-1 -1 ${n+2} ${n+2}" shape-rendering="crispEdges"><rect x="-1" y="-1" width="${n+2}" height="${n+2}" fill="#fff"/><path d="${d}" fill="#0b0612"/></svg>`;qb.hidden=false}catch(e){qb.hidden=true}}
 function renderInvite(){const url=code&&SHARE?SHARE+'#p-'+code:'';const sh=$('#shareL');if(sh)sh.hidden=!(url&&navigator.share);$('#icode').textContent=code||'----';$('#ilink').textContent=url;$('#copyL').disabled=!code;$('#leaveB').hidden=!code;drawQR(url);renderPeople()}
 $('#copyL').addEventListener('click',()=>{const url=$('#ilink').textContent;if(!url)return;try{navigator.clipboard.writeText(url).then(()=>toast('Link copiato.'),()=>toast('Copia il link qui sopra a mano.'))}catch(e){toast('Copia il link qui sopra a mano.')}});
-function leaveGame(quiet){if(PRES)try{PRES.leave()}catch(e){}ONLINE=null;if(role==='host'&&song)musicPause();song=null;songTurn=-1;R.song=null;if(code&&DB&&canWrite===true&&MYID&&(role==='host'||role==='player')){try{DB.doc('games/'+code+'/players/'+MYID).delete().catch(()=>{})}catch(e){}}if(pUnsub){try{pUnsub()}catch(e){}pUnsub=null}PDB.clear();pGame=null;lastSig='';canWrite=null;
+function leaveGame(quiet){if(PRES)try{PRES.leave()}catch(e){}ONLINE=null;song=null;songTurn=-1;songOpened=false;R.song=null;if(code&&DB&&canWrite===true&&MYID&&(role==='host'||role==='player')){try{DB.doc('games/'+code+'/players/'+MYID).delete().catch(()=>{})}catch(e){}}if(pUnsub){try{pUnsub()}catch(e){}pUnsub=null}PDB.clear();pGame=null;lastSig='';canWrite=null;
  if(unsub){try{unsub()}catch(e){}unsub=null}clearTimeout(snapT);if(RMN){RMN.leave().catch(()=>{});RMN=null}seenB.clear();
  OVER=null;hideOver();myRR=0;role='solo';code=null;RC=null;SES=null;saveSes();hostOK=false;pnoteMsg='';roomErr='';lobbyPresence();resetRound();setNet('Solo su questo dispositivo',false);renderInvite();if(!quiet){loadCard();ui();renderHome()}}
 $('#leaveB').addEventListener('click',()=>{leaveGame(false);toast('Sei uscito dalla partita.');location.hash=''});
@@ -1221,10 +1259,10 @@ function drawConfetti(now){if(!confOn){lastC=now;return}const dt=Math.min(.05,Ma
  if(!CONF.length){CX.setTransform(1,0,0,1,0,0);CX.clearRect(0,0,conf.width,conf.height);confOn=false}}
 
 /* ---------- screens and tabs ---------- */
-const VIEWS=['','gioca','faq','opzioni','entra'],stack=[];
+const VIEWS=['','gioca','faq','opzioni','entra','privacy'],stack=[];
 function show(v){view=v;$$('.view').forEach(el=>{const on=el.dataset.v===v;el.classList.toggle('on',on);el.setAttribute('aria-hidden',String(!on))});
  $$('.sheet.open').forEach(el=>closeSheet(el,true));
- if(v==='gioca'){if(tab==='board'){fitBoard();sizeFx()}wake();renderCard()}else{if(v==='')sizeHero(),renderHome();if(v==='entra'&&!$('#jname').value)$('#jname').value=NAME;if(v==='opzioni'){spUI();if(window.SP&&SP.linked()&&!spBusy&&(!spPls||!spDevs))spRefresh();else if(window.SP&&SP.linked())spDevices()}if(st!=='timing')unwake()}}
+ if(v==='gioca'){if(tab==='board'){fitBoard();sizeFx()}wake();renderCard()}else{if(v==='')sizeHero(),renderHome();if(v==='entra'&&!$('#jname').value)$('#jname').value=NAME;if(v==='opzioni'){spUI();if(window.SP&&SP.linked()&&!spBusy&&!spPls)spRefresh()}if(st!=='timing')unwake()}}
 function route(){let hs=decodeURIComponent((location.hash||'').slice(1));if(/^p-[A-Za-z0-9]{4}$/.test(hs)){$('#jcode').value=hs.slice(2).toUpperCase();hs='entra'}
  const v=VIEWS.includes(hs)?hs:'';if(v===view)return;
  if(stack.length&&stack[stack.length-1]===v)stack.pop();else if(view!==null&&view!=='entra')stack.push(view);show(v)}
@@ -1265,66 +1303,65 @@ goB.addEventListener('click',()=>{if(st==='timing')stopTimer();else main()});
 altB.addEventListener('click',()=>{if(st==='landed')startSpin()});
 modeB.addEventListener('click',()=>{if(st==='spin'||role==='player')return;ac();play('flip');hap('l');flipSide(S.side==='A'?'B':'A')});
 
-/* ---------- music: Spotify plays on the host's chosen device ---------- */
-const SPPRE=250;
-const SPS=Object.assign({auto:true,stop:false,dev:'',devName:''},(()=>{try{const j=JSON.parse(localStorage.getItem('discobingo-spset')||'null');return j&&typeof j==='object'?j:{}}catch(e){return{}}})());
+/* ---------- music: a random track of the host's playlist, opened in the Spotify app ---------- */
+const SPS=Object.assign({auto:true},(()=>{try{const j=JSON.parse(localStorage.getItem('discobingo-spset')||'null');return j&&typeof j==='object'?{auto:j.auto!==false}:{}}catch(e){return{}}})());
 const spSave=()=>{try{localStorage.setItem('discobingo-spset',JSON.stringify(SPS))}catch(e){}};
-let song=null,songTurn=-1,songBusy=false,songOn=false,played=new Set(),playedGame=null;
+let song=null,songTurn=-1,songOpened=false,played=new Set(),playedGame=null;
 const SPOK=()=>!!(window.SP&&SP.ready());
 const SPON=()=>!!(SPOK()&&SP.linked()&&SP.list()&&SP.list().tracks.length);
-function spMsg(e){const c=e&&e.code;return c==='premium'?'Spotify: per far partire i brani serve un account Premium.':c==='device'||c==='notfound'?'Spotify non trova '+(SPS.devName||'il dispositivo')+': apri Spotify lì, fai partire e fermare un brano e riprova.':c==='rate'?'Spotify: troppe richieste, riprova tra qualche secondo.':c==='auth'?'Spotify: accesso scaduto. Ricollegalo in Opzioni.':c==='forbidden'?'Spotify ha rifiutato la richiesta per questo brano o dispositivo.':'Spotify non risponde: controlla la connessione.'}
+const trackUrl=id=>'https://open.spotify.com/track/'+encodeURIComponent(id);
+let LOGO_OK=false;(()=>{const i=new Image();i.onload=()=>{LOGO_OK=true;renderSong();renderSpbar();spUI()};i.src='spotify-logo.png'})();
+const logoHTML=()=>LOGO_OK?'<img class="splogo" src="spotify-logo.png" alt="Spotify">':'<span class="spfb">Spotify</span>';
+let SPAGREE=(()=>{try{return !!localStorage.getItem('discobingo-terms')}catch(e){return false}})();
+function spMsg(e){const c=e&&e.code;return c==='rate'?'Spotify: troppe richieste, riprova tra qualche secondo.':c==='auth'?'Spotify: accesso scaduto. Ricollegalo in Opzioni.':c==='forbidden'||c==='notfound'?'Spotify non fa leggere questa playlist: deve essere tua o collaborativa. Salvane una copia (vedi FAQ).':'Spotify non risponde: controlla la connessione.'}
 function pickTrack(){const L=SP.list().tracks;if(playedGame!==gameNo){played=new Set();playedGame=gameNo}let pool=L.filter(t=>!played.has(t.i));if(!pool.length){played.clear();pool=L}return pool[Math.floor(Math.random()*pool.length)]}
-async function musicStart(fresh){if(role==='player'||!SPS.auto||!SPON())return;const t=curTurn();
- if(!song||songTurn!==t||fresh){song=pickTrack();songTurn=t;played.add(song.i)}
- if(songBusy)return;songBusy=true;const s=song;
- try{await SP.play(s,SPS.dev);songOn=true}catch(e){songOn=false;toast(spMsg(e))}finally{songBusy=false;renderSpbar()}}
-function musicPause(){if(role==='player'||!SPOK()||!SP.linked()||!songOn)return;songOn=false;SP.pause(SPS.dev).catch(()=>{});renderSpbar()}
-function musicNewTurn(){musicPause();song=null;songTurn=-1}
-function songDoc(){return st==='up'&&song&&songTurn===curTurn()?{t:song.t,a:song.a,y:song.y||0,img:song.img||'',i:song.i||''}:null}
+function songPick(fresh){if(role==='player'||!SPS.auto||!SPON())return;const t=curTurn();if(!song||songTurn!==t||fresh){song=pickTrack();songTurn=t;played.add(song.i);songOpened=false}}
+/* the phone lets a page open another app only right after a tap */
+function songOpen(force){if(role==='player'||!song||songTurn!==curTurn())return;if(!force&&!SPS.auto)return;
+ const ua=navigator.userActivation;if(ua&&!ua.isActive){songOpened=false;renderSpbar();toast('Tocca «Apri su Spotify» sotto il tabellone per far partire il brano.');return}
+ const a=document.createElement('a');a.href=trackUrl(song.i);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();songOpened=true;renderSpbar()}
+function musicNewTurn(){song=null;songTurn=-1;songOpened=false}
+/* players get the track with the timer, but show it only at the stop, so it is there even if the host is in Spotify */
+function songDoc(){return (st==='timing'||st==='up')&&song&&songTurn===curTurn()?{t:song.t.slice(0,200),a:song.a.slice(0,200),y:song.y||0,img:song.img||'',i:song.i||''}:null}
 const sstr=(v,n)=>typeof v==='string'?v.slice(0,n):'';
-function normSong(x){if(!x||typeof x!=='object')return null;const t=sstr(x.t,120),a=sstr(x.a,120);if(!t&&!a)return null;const y=Number.isInteger(x.y)&&x.y>1800&&x.y<2200?x.y:0,img=typeof x.img==='string'&&/^https:\/\/[a-z0-9.-]*scdn\.co\/[\w\/.-]+$/i.test(x.img)?x.img:'',i=typeof x.i==='string'&&/^[A-Za-z0-9]{10,40}$/.test(x.i)?x.i:'';return{t,a,y,img,i}}
+function normSong(x){if(!x||typeof x!=='object')return null;const t=sstr(x.t,200),a=sstr(x.a,200);if(!t&&!a)return null;const y=Number.isInteger(x.y)&&x.y>1800&&x.y<2200?x.y:0,img=typeof x.img==='string'&&/^https:\/\/[a-z0-9.-]*scdn\.co\/[\w\/.-]+$/i.test(x.img)?x.img:'',i=typeof x.i==='string'&&/^[A-Za-z0-9]{10,40}$/.test(x.i)?x.i:'';return{t,a,y,img,i}}
 function curSong(){if(st!=='up')return null;if(role==='player')return R.song;return song&&songTurn===curTurn()?song:null}
-function songHTML(s){if(!s)return '';const host=role!=='player';
- return `<div class="song">${s.img?`<img src="${esc(s.img)}" alt="" referrerpolicy="no-referrer">`:'<i class="noimg"></i>'}<div><p class="sk2">Il brano era</p><p class="st">${esc(s.t)}</p><p class="sa">${esc(s.a)}</p><div class="srow2"><span class="sy">${s.y||'—'}</span>${host?'<button type="button" class="ghost sm" data-yfix>Correggi anno</button>':''}${s.i?`<a class="ghost sm" href="https://open.spotify.com/track/${esc(s.i)}" target="_blank" rel="noopener">Su Spotify</a>`:''}</div></div></div>`}
+/* Spotify branding: full logo, artwork unaltered with rounded corners, a link back to the track */
+function songHTML(s){if(!s)return '';const url=s.i?trackUrl(s.i):'';const W=(inner,cls)=>url?`<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`:`<span class="${cls}">${inner}</span>`;
+ return `<div class="song"><div class="shead"><p class="sk2">Il brano era</p>${logoHTML()}</div><div class="sbody">${W(s.img?`<img src="${esc(s.img)}" alt="Copertina dell’album" referrerpolicy="no-referrer">`:'<i class="noimg"></i>','sart')}<div><p class="st">${W(esc(s.t),'stl')}</p><p class="sa">${esc(s.a)}</p><div class="srow2"><span class="sy">${s.y||'—'}</span><span class="syl">anno di uscita<br>dell’album</span></div>${url?`<a class="ghost sm lsp" href="${esc(url)}" target="_blank" rel="noopener">LISTEN ON SPOTIFY</a>`:''}</div></div></div>`}
 function renderSong(){const h=songHTML(curSong());$('#game').classList.toggle('hassong',!!h);for(const id of ['songB','songC']){const el=$('#'+id);if(el&&el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}}}
 function renderSpbar(){const b=$('#spbar');if(!b)return;const host=role==='host'||role==='solo';
- if(!host||!SPOK()){b.hidden=true;return}b.hidden=false;let h;
- if(!SP.linked())h='<span><span class="nt">♪</span>Collega Spotify per far partire i brani da soli</span><button type="button" class="ghost" data-sp="opt">Collega</button>';
- else if(!SPON())h='<span><span class="nt">♪</span>Scegli una playlist per la musica</span><button type="button" class="ghost" data-sp="opt">Scegli</button>';
- else if(!SPS.auto)h='<span><span class="nt">♪</span>Brano automatico spento</span><button type="button" class="ghost" data-sp="opt">Opzioni</button>';
- else if(st==='timing'||(st==='landed'&&songOn&&song&&songTurn===curTurn()))h=`<span><span class="nt">♪</span><b>${songBusy?'Avvio del brano…':songOn?'Brano in riproduzione':'Brano non partito'}</b></span><button type="button" class="ghost" data-sp="next">Cambia brano</button>`;
- else{const L=SP.list();h=`<span><span class="nt">♪</span><b>${esc(L.name||'Playlist')}</b> · ${L.tracks.length} brani${SPS.devName?' · '+esc(SPS.devName):''}</span><button type="button" class="ghost" data-sp="opt">Cambia</button>`}
- if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}}
-$('#spbar').addEventListener('click',e=>{const t=e.target.closest('[data-sp]');if(!t)return;ac();play('soft');if(t.dataset.sp==='opt')go('opzioni');else if(t.dataset.sp==='next'){musicStart(true);toast('Cambio brano…')}});
-document.addEventListener('click',e=>{const y=e.target.closest('[data-yfix]');if(!y||role==='player')return;const s=curSong();if(!s)return;ac();play('soft');$('#yInfo').textContent=s.t+' · '+s.a;$('#yIn').value=s.y||'';openSheet($('#yearSheet'));setTimeout(()=>{try{$('#yIn').focus()}catch(e){}},140)});
-$('#yOk').addEventListener('click',()=>{const v=Math.floor(+$('#yIn').value);if(!(v>1800&&v<2200)){toast('Scrivi un anno a quattro cifre.');return}if(song){song.y=v;const L=SP&&SP.list();if(L){const t=L.tracks.find(x=>x.i===song.i);if(t){t.y=v;try{localStorage.setItem('discobingo-sp-list',JSON.stringify(L))}catch(e){}}}}closeSheet($('#yearSheet'));renderSong();pushState();play('soft');toast('Anno corretto per tutti.')});
-$('#yIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#yOk').click()}});
-/* options: connect Spotify, pick the playlist and the speaker */
-let spPls=null,spDevs=null,spBusy=false;
-function spUI(){const box=$('#spBox');if(!window.SP){box.hidden=true;return}
- const ok=SP.ready(),ln=SP.linked(),L=SP.list(),me=SP.me();$('#spRedir').textContent=SP.redirect();
- $('#spStat').textContent=!ok?'Manca il Client ID di Spotify in config.js: segui la guida per crearlo.':!ln?'Non collegato. Lo collega solo l’host, con Spotify Premium: i brani suonano sul dispositivo che scegli.':me?'Collegato come '+(me.display_name||me.id||'utente Spotify')+(me.product&&me.product!=='premium'?'. Attenzione: per far partire i brani serve Premium.':'.'):'Collegato.';
- $('#spConn').hidden=!ok||ln;$('#spOut').hidden=!ln;$('#spMore').hidden=!ln;
+ if(!host||!SPOK()){b.hidden=true;return}b.hidden=false;let txt,btn='';const lg=SP.linked()?logoHTML():'<span class="nt">♪</span>';
+ if(!SP.linked()){txt='Collega Spotify per far partire i brani da una tua playlist';btn='<button type="button" class="ghost" data-sp="opt">Collega</button>'}
+ else if(!SPON()){txt='Scegli la playlist dei brani';btn='<button type="button" class="ghost" data-sp="opt">Scegli</button>'}
+ else if(!SPS.auto){txt='Brano a caso spento';btn='<button type="button" class="ghost" data-sp="opt">Opzioni</button>'}
+ else if((st==='timing'||st==='landed')&&song&&songTurn===curTurn()){txt=songOpened?'<b>Brano aperto su Spotify</b>':'<b>Brano pronto</b>';btn=`<button type="button" class="ghost" data-sp="open">${songOpened?'Riapri':'Apri su Spotify'}</button><button type="button" class="ghost" data-sp="next">Cambia</button>`}
+ else{const L=SP.list();txt=`<b>${esc(L.name||'Playlist')}</b> · ${L.tracks.length} brani`;btn='<button type="button" class="ghost" data-sp="opt">Cambia</button>'}
+ const h=`<div class="spl">${lg}<span>${txt}</span></div><div class="spb">${btn}</div>`;if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}}
+$('#spbar').addEventListener('click',e=>{const t=e.target.closest('[data-sp]');if(!t)return;ac();play('soft');const a=t.dataset.sp;
+ if(a==='opt')go('opzioni');else if(a==='open'){if(!song)songPick(false);songOpen(true)}else if(a==='next'){songPick(true);pushState();songOpen(true)}});
+/* options: accept the terms, connect Spotify, pick the playlist */
+let spPls=null,spBusy=false;
+function spUI(){const box=$('#spBox');if(!box)return;if(!window.SP){box.hidden=true;return}
+ const ok=SP.ready(),ln=SP.linked(),L=SP.list(),me=SP.me();$('#spRedir').textContent=SP.redirect();const lo=$('#spLogoO');if(lo&&lo.dataset.h!==logoHTML()){lo.dataset.h=logoHTML();lo.innerHTML=logoHTML()}
+ $('#spStat').textContent=!ok?'Manca il Client ID di Spotify in config.js.':!ln?'Lo collega solo l’host. Scegli una tua playlist: a ogni avvio del timer Disco Bingo apre un brano a caso nell’app Spotify e, allo stop, mostra a tutti titolo, artista e anno.':'Collegato'+(me?' come '+(me.display_name||me.id||''):'')+'.';
+ $('#spAgreeRow').hidden=!ok||ln;$('#spAgree').checked=SPAGREE;$('#spConn').hidden=!ok||ln;$('#spConn').disabled=!SPAGREE;$('#spOut').hidden=!ln;$('#spOutHint').hidden=!ln;$('#spMore').hidden=!ln;
  $('#spPlInfo').textContent=L?`Pronta: ${L.name||'playlist'} · ${L.tracks.length} brani.`:'Scegli una playlist tua o una copia salvata da te.';
- const pl=$('#spPl');if(spPls){const h='<option value="">'+(spPls.length?'Scegli una playlist':'Nessuna playlist trovata')+'</option>'+spPls.map(p=>`<option value="${esc(p.id)}"${L&&L.id===p.id?' selected':''}>${esc(p.name)}${p.n?' ('+p.n+')':''}</option>`).join('');if(pl.dataset.h!==h){pl.dataset.h=h;pl.innerHTML=h}}
- const dv=$('#spDev');if(spDevs){const h=(spDevs.length?'':'<option value="">Nessun dispositivo trovato</option>')+(SPS.dev&&!spDevs.some(d=>d.id===SPS.dev)?`<option value="${esc(SPS.dev)}" selected>${esc(SPS.devName||'Ultimo usato')} (non attivo)</option>`:'')+spDevs.map(d=>`<option value="${esc(d.id)}"${d.id===SPS.dev?' selected':''}>${esc(d.name)}${d.active?' · attivo':''}</option>`).join('');if(dv.dataset.h!==h){dv.dataset.h=h;dv.innerHTML=h}}
- $('#spDevInfo').textContent=spDevs&&!spDevs.length?'Apri Spotify sul telefono, sul computer o sulla cassa, fai partire un brano e tocca Aggiorna dispositivi.':'';
- $('#spAuto').checked=!!SPS.auto;$('#spStop').checked=!!SPS.stop;renderSpbar()}
-async function spDevices(){try{spDevs=await SP.devices();if(!SPS.dev&&spDevs.length){const d=spDevs.find(x=>x.active)||spDevs[0];SPS.dev=d.id;SPS.devName=d.name;spSave()}}catch(e){toast(spMsg(e))}spUI()}
+ const pl=$('#spPl');if(spPls){const h='<option value="">'+(spPls.length?'Scegli una playlist':'Nessuna playlist trovata')+'</option>'+spPls.map(p=>`<option value="${esc(p.id)}"${L&&L.id===p.id?' selected':''}>${esc(p.name||'Senza nome')}${p.n?' ('+p.n+')':''}</option>`).join('');if(pl.dataset.h!==h){pl.dataset.h=h;pl.innerHTML=h}}
+ $('#spAuto').checked=!!SPS.auto;renderSpbar()}
 async function spRefresh(){if(!SPOK()||!SP.linked()||spBusy)return;spBusy=true;
  try{await SP.profile();spUI();spPls=await SP.playlists()}catch(e){if(e&&e.code==='auth'){SP.logout();toast('Ricollega Spotify.')}else toast(spMsg(e))}
- spBusy=false;spUI();if(SP.linked())spDevices()}
-async function spLoad(id,name){if(!id)return;const info=$('#spPlInfo');info.textContent='Carico i brani…';
- try{const L=await SP.load(id,name,(n,t)=>{info.textContent=`Carico i brani… ${n}${t?' di '+t:''}`});if(!L.tracks.length)toast('Questa playlist non ha brani riproducibili.');else{toast(`Playlist pronta: ${L.tracks.length} brani.`);play('land',2)}}
- catch(e){toast(e&&(e.code==='forbidden'||e.code==='notfound')?'Spotify non fa leggere questa playlist: deve essere tua o collaborativa. Salvane una copia (vedi FAQ).':spMsg(e))}spUI()}
-$('#spConn').addEventListener('click',()=>{ac();play('soft');SP.login().catch(e=>toast(e&&e.code==='https'?'Per collegare Spotify apri il sito in https.':'Manca il Client ID di Spotify in config.js.'))});
-$('#spOut').addEventListener('click',()=>{musicPause();SP.logout();SP.clearList();spPls=null;spDevs=null;song=null;play('soft');spUI();toast('Spotify scollegato da questo dispositivo.')});
+ spBusy=false;spUI();if(SP.linked()&&!SP.list()&&SP.lastId())spLoad(SP.lastId(),'',true)}
+async function spLoad(id,name,quiet){if(!id)return;const info=$('#spPlInfo');info.textContent='Carico i brani…';
+ try{const L=await SP.load(id,name,(n,t)=>{info.textContent=`Carico i brani… ${n}${t?' di '+t:''}`});if(!quiet){if(!L.tracks.length)toast('Questa playlist non ha brani riproducibili.');else{toast(`Playlist pronta: ${L.tracks.length} brani.`);play('land',2)}}}
+ catch(e){if(!quiet)toast(spMsg(e))}spUI()}
+$('#spAgree').addEventListener('change',e=>{SPAGREE=e.target.checked;try{if(SPAGREE)localStorage.setItem('discobingo-terms',new Date().toISOString());else localStorage.removeItem('discobingo-terms')}catch(x){}play('soft');spUI()});
+$('#spConn').addEventListener('click',()=>{if(!SPAGREE){toast('Prima accetta condizioni d’uso e privacy.');return}ac();play('soft');SP.login().catch(e=>toast(e&&e.code==='https'?'Per collegare Spotify apri il sito in https.':'Manca il Client ID di Spotify in config.js.'))});
+$('#spOut').addEventListener('click',()=>{SP.logout();spPls=null;musicNewTurn();play('soft');spUI();toast('Spotify scollegato: dati cancellati da questo dispositivo.')});
 $('#spPl').addEventListener('change',e=>{const id=e.target.value;if(!id)return;const p=(spPls||[]).find(x=>x.id===id);spLoad(id,p?p.name:'')});
-$('#spLoad').addEventListener('click',()=>{const id=SP.parseLink($('#spLink').value);if(!id){toast('Incolla il link di una playlist Spotify.');return}const p=(spPls||[]).find(x=>x.id===id);spLoad(id,p?p.name:'Playlist dal link')});
-$('#spDev').addEventListener('change',e=>{const d=(spDevs||[]).find(x=>x.id===e.target.value);SPS.dev=e.target.value;SPS.devName=d?d.name:SPS.devName;spSave();spUI()});
-$('#spDevR').addEventListener('click',()=>{play('soft');spDevices()});
-$('#spTest').addEventListener('click',async()=>{if(!SPON()){toast('Prima scegli una playlist.');return}const t=pickTrack();try{await SP.play(t,SPS.dev);toast('Suona? Allora è tutto pronto. Si ferma tra 8 secondi.');setTimeout(()=>SP.pause(SPS.dev).catch(()=>{}),8000)}catch(e){toast(spMsg(e))}});
-['auto','stop'].forEach(k=>{const e=$('#sp'+k[0].toUpperCase()+k.slice(1));e.addEventListener('change',()=>{SPS[k]=e.checked;spSave();play('soft');renderSpbar()})});
+$('#spLoad').addEventListener('click',()=>{const id=SP.parseLink($('#spLink').value);if(!id){toast('Incolla il link di una playlist Spotify.');return}const p=(spPls||[]).find(x=>x.id===id);spLoad(id,p?p.name:'')});
+$('#spAuto').addEventListener('change',e=>{SPS.auto=e.target.checked;spSave();play('soft');renderSpbar()});
+{const c=window.DISCO_CONFIG&&typeof DISCO_CONFIG.contact==='string'&&DISCO_CONFIG.contact.trim()?DISCO_CONFIG.contact.trim():'chiedi all’host della partita';$('#lgContact').textContent=c}
 $('#shareL').addEventListener('click',()=>{const url=$('#ilink').textContent;if(!url||!navigator.share)return;navigator.share({title:'Disco Bingo',text:'Entra nella mia partita di Disco Bingo: codice '+code,url}).catch(()=>{})});
 async function freeCode(){for(let k=0;k<6&&role==='host'&&code;k++){let d=null;try{const sn=await Promise.race([DB.doc('games/'+code).get(),wait(6000).then(()=>null)]);d=sn&&sn.exists?sn.data()||{}:null}catch(e){d=null}
  const mine=d&&d.hostUid&&d.hostUid===await myId();if(!d||mine||!(+d.at>NOW()-12*3600e3))return;
@@ -1357,7 +1394,7 @@ setTab('board');applyCols();buildBoard();colorsUI();chooserUI();sizeFx();sizeHer
 if(SES)resumeSession();else{loadCard();renderInvite()}
 const spBack=window.SP?SP.handleRedirect():Promise.resolve(null);
 ui();renderHome();route();spUI();
-spBack.then(r=>{if(!r){if(window.SP&&SP.linked())spRefresh();return}if(r.ok){toast('Spotify collegato.');spRefresh()}else toast(r.error==='denied'?'Collegamento a Spotify annullato.':'Collegamento a Spotify non riuscito ('+r.error+'). Controlla il Redirect URI nella guida.');spUI()});
+spBack.then(async r=>{if(window.SP)await SP.init;spUI();if(r&&r.ok)toast('Spotify collegato. Ora scegli la playlist.');else if(r)toast(r.error==='denied'?'Collegamento a Spotify annullato.':'Collegamento a Spotify non riuscito ('+r.error+'). Controlla il Redirect URI.');if(window.SP&&SP.linked())spRefresh()});
 roomP.then(()=>{if(RMX)startLobby()});
 requestAnimationFrame(frame);
 }
