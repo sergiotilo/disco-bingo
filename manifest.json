@@ -1,0 +1,17 @@
+{
+  "name": "Disco Bingo",
+  "short_name": "Disco Bingo",
+  "description": "Tabellone, timer e tessere per il bingo musicale, con i brani da Spotify.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0612",
+  "theme_color": "#0b0612",
+  "lang": "it",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
